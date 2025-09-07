@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://bbmvg521k27cs"]
+
+[ext_resource type="Texture2D" uid="uid://b5d2yxq4njplg" path="res://icon.svg" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://c47vtpxecub4e" path="res://player.gd" id="2_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
+size = Vector2(85, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(1321.5, 619.5)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="."]
+position = Vector2(507, 395)
+script = ExtResource("2_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D"]
+position = Vector2(0.499998, 2.5)
+scale = Vector2(0.679688, 0.679688)
+texture = ExtResource("1_0xm2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+position = Vector2(0.5, 2)
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
+offset_left = -70.0
+offset_top = 549.0
+offset_right = 1254.0
+offset_bottom = 850.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(592.25, 856.75)
+shape = SubResource("RectangleShape2D_0xm2m")
